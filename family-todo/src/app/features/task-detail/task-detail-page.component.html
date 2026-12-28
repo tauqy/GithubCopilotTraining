@@ -1,0 +1,36 @@
+@if (!task) {
+  <section class="detail-card">
+    <a class="back-link" routerLink="/">Back to family board</a>
+    <h1>Task not found</h1>
+    <p>This task may have been removed.</p>
+  </section>
+} @else {
+  <article class="detail-card">
+    <a class="back-link" routerLink="/">Back to family board</a>
+    <div class="title-row">
+      <div>
+        <p class="eyebrow">Task from {{ ownerName }}</p>
+        <h1>{{ task.taskName }}</h1>
+      </div>
+      @if (isOwner) {
+        <div class="actions">
+          <a class="button button-quiet" [routerLink]="['/tasks', task.id, 'edit']">Edit</a>
+          <button class="button button-danger" type="button" (click)="deleteTask()">Delete</button>
+        </div>
+      }
+    </div>
+    <div class="metadata">
+      <div><span>Posted</span><strong>{{ task.postedAt | date: 'MMMM d, y, h:mm a' }}</strong></div>
+      <div><span>Timeline</span><strong>{{ task.timeline }}</strong></div>
+      @if (task.reminderAt) {
+        <div><span>Reminder</span><strong>{{ task.reminderAt | date: 'MMMM d, y, h:mm a' }}</strong></div>
+      }
+    </div>
+    @if (task.description) {
+      <section class="description-block">
+        <h2>Description</h2>
+        <p>{{ task.description }}</p>
+      </section>
+    }
+  </article>
+}

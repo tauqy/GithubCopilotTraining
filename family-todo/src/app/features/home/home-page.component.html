@@ -1,0 +1,40 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Together, on track</p>
+    <h1>Family board</h1>
+    <p class="intro">A shared view of what everyone in the family has planned.</p>
+  </div>
+  <a class="button button-primary" routerLink="/tasks/new">Add a task</a>
+</section>
+
+@if (tasks.length === 0) {
+  <section class="empty-state">
+    <h2>Nothing on the board yet</h2>
+    <p>Start by adding a task for your family to see.</p>
+    <a class="button button-primary" routerLink="/tasks/new">Create the first task</a>
+  </section>
+} @else {
+  <section class="task-list" aria-label="All family tasks">
+    @for (task of tasks; track task.id) {
+      <a class="task-card" [routerLink]="['/tasks', task.id]">
+        <div class="task-copy">
+          <div class="task-title-row">
+            <h2>{{ task.taskName }}</h2>
+            <span class="owner-label">{{ getMemberName(task.ownerId) }}</span>
+          </div>
+          @if (task.description) {
+            <p class="description">{{ task.description }}</p>
+          }
+          <div class="task-meta">
+            <span>Posted {{ task.postedAt | date: 'MMM d, y' }}</span>
+            <span>Timeline: {{ task.timeline }}</span>
+            @if (task.reminderAt) {
+              <span>Reminder: {{ task.reminderAt | date: 'MMM d, h:mm a' }}</span>
+            }
+          </div>
+        </div>
+        <span class="card-arrow" aria-hidden="true">View</span>
+      </a>
+    }
+  </section>
+}

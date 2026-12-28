@@ -1,0 +1,38 @@
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/" aria-label="Family ToDo home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>Family ToDo</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Family board</a>
+      <a routerLink="/personal" routerLinkActive="active">My tasks</a>
+    </nav>
+    <div class="user-switcher">
+      <label for="current-user">Viewing as</label>
+      <select
+        id="current-user"
+        [(ngModel)]="currentUserId"
+        (ngModelChange)="changeUser($event)"
+        aria-label="Choose family member"
+      >
+        @for (member of familyMembers; track member.id) {
+          <option [value]="member.id">{{ member.name }}</option>
+        }
+      </select>
+    </div>
+    <button
+      class="theme-toggle"
+      type="button"
+      (click)="toggleTheme()"
+      [attr.aria-pressed]="darkTheme"
+      [attr.aria-label]="darkTheme ? 'Switch to light theme' : 'Switch to dark theme'"
+    >
+      {{ darkTheme ? 'Light theme' : 'Dark theme' }}
+    </button>
+  </header>
+
+  <main class="page-content">
+    <router-outlet />
+  </main>
+</div>

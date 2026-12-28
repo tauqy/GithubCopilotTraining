@@ -1,0 +1,40 @@
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Your list</p>
+    <h1>My tasks</h1>
+    <p class="intro">Manage your tasks. Your family can still view them on the shared board.</p>
+  </div>
+  <a class="button button-primary" routerLink="/tasks/new">Add a task</a>
+</section>
+
+@if (tasks.length === 0) {
+  <section class="empty-state">
+    <h2>No personal tasks yet</h2>
+    <p>Create a task and it will appear here and on the family board.</p>
+    <a class="button button-primary" routerLink="/tasks/new">Create a task</a>
+  </section>
+} @else {
+  <section class="task-list" aria-label="My tasks">
+    @for (task of tasks; track task.id) {
+      <article class="task-card">
+        <div class="task-copy">
+          <h2><a class="task-title" [routerLink]="['/tasks', task.id]">{{ task.taskName }}</a></h2>
+          @if (task.description) {
+            <p class="description">{{ task.description }}</p>
+          }
+          <div class="task-meta">
+            <span>Posted {{ task.postedAt | date: 'MMM d, y' }}</span>
+            <span>Timeline: {{ task.timeline }}</span>
+            @if (task.reminderAt) {
+              <span>Reminder: {{ task.reminderAt | date: 'MMM d, h:mm a' }}</span>
+            }
+          </div>
+        </div>
+        <div class="actions">
+          <button type="button" class="button button-quiet" (click)="editTask(task.id, $event)">Edit</button>
+          <button type="button" class="button button-danger" (click)="deleteTask(task.id, $event)">Delete</button>
+        </div>
+      </article>
+    }
+  </section>
+}

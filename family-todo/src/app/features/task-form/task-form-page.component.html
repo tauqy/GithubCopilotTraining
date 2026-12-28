@@ -1,0 +1,64 @@
+@if (notFound) {
+  <section class="message-card">
+    <h1>Task not available</h1>
+    <p>This task does not exist or belongs to another family member.</p>
+    <a class="button button-primary" routerLink="/personal">Back to my tasks</a>
+  </section>
+} @else {
+  <section class="form-wrap">
+    <a class="back-link" routerLink="/personal">Back to my tasks</a>
+    <p class="eyebrow">{{ taskId ? 'Make changes' : 'Add to the family board' }}</p>
+    <h1>{{ taskId ? 'Edit task' : 'New task' }}</h1>
+    <p class="intro">Your family can view this task on the shared board.</p>
+
+    <form (ngSubmit)="save()">
+      <label class="field">
+        <span>Task name <span class="required-mark">*</span></span>
+        <input
+          name="taskName"
+          [(ngModel)]="taskName"
+          required
+          maxlength="120"
+          placeholder="What needs to get done?"
+        >
+      </label>
+
+      <label class="field">
+        <span>Timeline <span class="required-mark">*</span></span>
+        <input
+          name="timeline"
+          [(ngModel)]="timeline"
+          required
+          maxlength="100"
+          placeholder="For example, Saturday morning or by June 12"
+        >
+      </label>
+
+      <label class="field">
+        <span>Reminder <span class="optional-mark">Optional</span></span>
+        <input name="reminderAt" type="datetime-local" [(ngModel)]="reminderAt">
+        <small>Displayed with the task; reminders are not sent as notifications.</small>
+      </label>
+
+      <label class="field">
+        <span>Description <span class="optional-mark">Optional</span></span>
+        <textarea
+          name="description"
+          [(ngModel)]="description"
+          rows="4"
+          maxlength="1000"
+          placeholder="Add any useful details"
+        ></textarea>
+      </label>
+
+      @if (errorMessage) {
+        <p class="form-error" role="alert">{{ errorMessage }}</p>
+      }
+
+      <div class="form-actions">
+        <a class="button button-quiet" routerLink="/personal">Cancel</a>
+        <button class="button button-primary" type="submit">{{ taskId ? 'Save changes' : 'Create task' }}</button>
+      </div>
+    </form>
+  </section>
+}
